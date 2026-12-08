@@ -15,26 +15,26 @@ cases:
     year: "2026"
     title: "Production recovery after a cloud zone outage"
     summary: "The provider lost two of three availability zones; the surviving nodes had no internet access and its object storage was read-only. I backed up the cluster with Velero running outside it, saved all production images and the state of Vault, Redis, RabbitMQ and Redpanda, then restored them on new on-prem Kubernetes."
-    outcome: "10,466 objects backed up with zero errors; core services restored on Talos within one day."
+    outcome: "A backup of the whole cluster, 10,466 objects; core services restored on Talos within one day."
     stack: [Velero, Talos, Vault, RabbitMQ, Redis, Redpanda]
     link: "/blog/velero-without-internet/"
-  - area: "Cloud migration"
+  - area: "Production move"
     year: "2026"
-    title: "Moving production to a new cloud"
-    summary: "Sized the target platform from real peak usage (10 VMs, 100 vCPU, 328 GB RAM), built Vault as a 3-node Raft cluster, RabbitMQ, Redpanda with SCRAM, ACLs and mTLS, and Redis, and staged every workload through a Velero pipeline."
-    outcome: "273 deployments and 347 ingresses staged at zero replicas ahead of cutover."
-    stack: [VMware Cloud Director, Talos, Vault, Velero, Redpanda]
+    title: "Moving production to a new Yandex Cloud cluster"
+    summary: "Deployed more than a hundred services ahead of time with scripts through GitLab CI at zero replicas, moved RabbitMQ to quorum queues and wrote a cutover-night script with rollback. That night I stopped the old production, brought the services up on the new cluster in groups and moved every message from the old RabbitMQ over shovel."
+    outcome: "Services on the new production came up within 20 minutes with no crashes; more than 180,000 messages moved."
+    stack: [Yandex Cloud, Kubernetes, GitLab CI, RabbitMQ, Vault, Python]
   - area: "Platform build"
     year: "2026"
     title: "A regulated production environment in 1.5 days"
     summary: "Rebuilt the credit-bureau reporting environment from scratch after the old one was lost: three PostgreSQL databases, Kubernetes 1.36 on Talos, Vault, RabbitMQ and GOST mTLS to credit bureaus."
-    outcome: "54 GB and 351M rows migrated with zero mismatches; bureau integrations answering again."
+    outcome: "Three databases totalling 54 GB migrated and checked against the source; bureau integrations answering again."
     stack: [PostgreSQL, Talos, Vault, RabbitMQ, mTLS]
   - area: "Secrets"
     year: "2026"
     title: "Vault from file storage to Raft"
     summary: "Rehearsed the migration on a disk copy, then moved the live dev/QA Vault in a planned window, added scheduled snapshots to S3 and tested the restore end to end."
-    outcome: "47.6K keys moved with 13.7 minutes of downtime and zero drift."
+    outcome: "47.6K keys moved with about 14 minutes of downtime."
     stack: [Vault, Raft, Terraform, S3]
 
 

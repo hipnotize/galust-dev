@@ -1,7 +1,7 @@
 # Single source for the /cv/ page and the English PDF; data/cv/ru.yaml is the Russian twin. Edit here, push, and CI rebuilds both.
 name: "Galust Arakelyan"
 title: "DevOps Engineer"
-role: "DevOps Engineer · Kubernetes · Cloud & On-Prem Infrastructure"
+role: "DevOps Engineer · Kubernetes · Cloud & Bare Metal"
 location: "Remote, UTC+4"
 email: "galust.arakelyan25@gmail.com"
 phone: ""
@@ -9,7 +9,7 @@ telegram: "thelastbroken"
 github: "hipnotize"
 website: "galust-dev.ru"
 
-summary: "DevOps engineer with nearly 7 years in Linux infrastructure and DevOps, currently running production Kubernetes for a fintech lending group across Yandex Cloud, VMware Cloud Director and bare metal. When the cloud provider lost two of three availability zones, I backed up production and restored Vault, Redis, RabbitMQ and 125 services on new on-prem Kubernetes within one day. Hands-on with Kubernetes, Terraform, Vault, GitLab CI, Argo CD and stateful services: PostgreSQL, RabbitMQ, Redis, Kafka/Redpanda. Mentor at an online DevOps school with about 100 students."
+summary: "DevOps engineer with nearly 7 years in Linux infrastructure and DevOps. I run production Kubernetes for a fintech group. Over the last two months I brought production back up on bare metal after the cloud provider lost its zones, then moved it to a new Yandex Cloud cluster. I work with Kubernetes, Terraform, Vault, GitLab CI, Argo CD, PostgreSQL, Patroni, RabbitMQ, Redis, MongoDB and Kafka/Redpanda."
 
 experience:
   - title: "DevOps Engineer"
@@ -17,17 +17,21 @@ experience:
     note: "fintech lending group (JoyMoney, Boostr, Nibble)"
     dates: "May 2026 – Present"
     bullets:
-      - "Backed up production after the cloud provider lost two of three availability zones and worker nodes had no internet access: ran Velero outside the cluster to capture the full 349-workload cluster (10,466 objects, 0 errors), saved all 123 production images (19.7 GB after layer dedup) and Vault, Redis, RabbitMQ and Redpanda data, all checksum-verified."
-      - "Restored production on new on-prem Kubernetes (Talos, Ceph) within one day: Vault from a Raft snapshot, Redis (425K keys), RabbitMQ (781 queues, 5.9M messages), mTLS proxies to credit bureaus and banks, and 125 services staged safely at zero replicas."
-      - "Prepared the production move to VMware Cloud Director: sized the platform from real peak usage (10 VMs, 100 vCPU, 328 GB RAM), built a 3-node Vault Raft cluster, RabbitMQ, Redpanda with SCRAM, ACLs and mTLS, and Redis, and staged 273 deployments and 347 ingresses through a Velero pipeline."
-      - "Migrated Vault from file storage to Raft: moved 47.6K keys with 13.7 minutes of downtime and zero drift, added scheduled snapshots to S3 and verified the chain end to end, restore included."
-      - "Built a new production environment for a credit-bureau reporting product in 1.5 days: migrated 3 PostgreSQL databases (54 GB, 351M rows, zero mismatches), set up Kubernetes 1.36 on Talos, Vault, RabbitMQ and GOST mTLS to credit bureaus."
-      - "Moved 16 stateful components (Redis, Redis Cluster, RabbitMQ) in 4 environments to new image sources after the Bitnami catalog change, 7 of them in production night windows, with disk snapshots before every step and no data loss."
-      - "Rolled out logging on Loki and Grafana Alloy with MinIO storage and 30-day retention, then cut its resource budget 4x after load measurements."
-      - "Root-caused about 50 production and staging incidents from evidence: apiserver audit logs, Loki, OpenSearch offsets, Helm history. Examples: a Redis Sentinel OOM caused by chart drift (192 MiB in Git vs 4 GiB live), Terraform state 503s from NO_PROXY in the runner config, and 12,903 log records hidden by lost trace fields, recovered with OpenSearch ingest pipelines."
-      - "Maintained shared GitLab CI templates and Terraform pipelines: fixed the shared DB-migration job, restored Terraform CI in 6+ projects and added release and manual deploy jobs for 3 isolated QA environments (Istio Ambient, Vault policies via Terraform)."
-      - "Automated bulk changes with dry-run, check-and-set writes and rollback logs: updated 246 Vault secrets with 0 errors and fixed post-migration 403s on 132 of 136 ingresses."
-    stack: ["Kubernetes (Managed, Talos)", Yandex Cloud, VMware Cloud Director, Terraform, GitLab CI, Helm, werf, Vault, Velero, PostgreSQL, RabbitMQ, Redpanda, Redis, Loki, Grafana, MinIO, Python]
+      - "Moved production to a new Kubernetes cluster in Yandex Cloud. Deployed more than a hundred services ahead of time with scripts through GitLab CI at zero replicas and wrote a cutover-night script with rollback. On cutover night I stopped the old production and brought the services up on the new cluster in groups within 20 minutes, with no crashes."
+      - "Moved production RabbitMQ to quorum queues: imported the old cluster's schema, 356 queues and service accounts with verified passwords. On cutover night I moved every message from the old cluster over shovel, more than 180,000 of them. Before that I rehearsed moving RabbitMQ together with its messages through Velero."
+      - "Found why RabbitMQ consumers kept dropping off in production: after RabbitMQ nodes went down, the Spring setting missingQueuesFatal stopped listeners for good in 34 services. Confirmed it on staging, moved the fix into the shared Vault config and restarted the services without downtime."
+      - "Moving staging to Yandex Cloud: set up a Patroni standby and streamed 81 GB of databases in 47 minutes without restarting the source. Copied 133 deployments and 213 ingresses with a script and checked RabbitMQ and Vault against the originals."
+      - "Took a full backup of production with Velero when the cloud provider lost two of three zones and the nodes lost internet access: ran the Velero server outside the cluster. Saved all production images and the data of Vault, Redis, RabbitMQ and Redpanda."
+      - "Within one day brought up Vault, Redis, RabbitMQ and mTLS proxies to credit bureaus and banks on new on-prem Kubernetes (Talos, Ceph). Staged 125 services at zero replicas so nothing started too early."
+      - "Prepared a standby site in VMware Cloud Director: sized it from real peak load, built a three-node Vault, RabbitMQ, Redpanda, Redis and a three-node MongoDB upgraded from 5.0 to 8.0."
+      - "In a day and a half built from scratch the environment that reports to credit bureaus: Kubernetes on Talos, Vault, RabbitMQ and GOST mTLS to the bureaus. Migrated three PostgreSQL databases totalling 54 GB and checked the data against the source."
+      - "Migrated the MongoDB database behind the address service, almost 97 million documents. Tuned the WiredTiger cache and pod memory, and a load that had not finished in 12 hours took 65 minutes."
+      - "Restored an old PostgreSQL 9.4 database from a pg_basebackup without WAL, building 9.4 from source. On staging, brought 60 databases back without restarting Postgres after an automatic update removed the ru_RU locale."
+      - "Moved dev/QA Vault from file storage to Raft with about 14 minutes of downtime, set up snapshots to S3 and tested the restore. Wrote scripts that sync production Vault between sites: version comparison, check-and-set writes and a rollback log. Used them to rewrite database addresses in 117 secrets during the move."
+      - "Investigated production and staging incidents: an exact 60-second timeout from hostAliases pointing to an old address, a migration stuck on CREATE INDEX CONCURRENTLY, a Redis Sentinel OOM caused by chart drift from live limits, and trace fields missing in OpenSearch."
+      - "Maintained shared GitLab CI templates: fixed the DB migration job and Terraform CI, added deploys to three QA environments with Istio Ambient, and moved billing services to a new template with Harbor. Gave autotests Docker for Testcontainers, so 62 previously skipped tests now run."
+      - "Set up logging on Loki and Grafana Alloy with storage in MinIO. Wrote a check that compares service versions between the old and new production using GitLab commits, and built a report for management from it."
+    stack: ["Kubernetes (Managed, Talos)", Yandex Cloud, VMware Cloud Director, Terraform, GitLab CI, Argo CD, Helm, werf, Vault, Velero, PostgreSQL, Patroni, RabbitMQ, Redpanda, Redis, MongoDB, Traefik, Loki, MinIO, Python]
 
   - title: "Lead DevOps / MLOps Engineer"
     company: "Sber"
@@ -66,15 +70,6 @@ experience:
       - "Administered Linux servers for internal airport systems."
       - "Containerized in-house schedule-related applications with Docker, then moved them to an on-prem Kubernetes cluster."
 
-  - title: "DevOps Mentor & Senior Curator"
-    company: "ProstoDevops"
-    note: "online DevOps school"
-    dates: "2026 – Present · part-time"
-    bullets:
-      - "Oversee about 100 students in two cohorts as senior curator; my own group of 10 closed 59 of 60 technical defenses, the best result among groups, and 3 students were hired during the course."
-      - "Created 20 lesson decks (487 slides) and hands-on labs: Linux, networking, Docker, Kubernetes (kubeadm cluster from scratch, RBAC, etcd backup, upgrades), Terraform, Ansible, Argo CD."
-      - "Wrote the curator handbook; run weekly curator syncs, 1:1 reviews and mock interviews."
-
 skills:
   - group: "Containers & orchestration"
     items: [Kubernetes, Managed Kubernetes, Talos Linux, Kubespray, kubeadm, Helm, werf, Argo CD, Docker, containerd, Istio, ingress-nginx, Traefik, MetalLB, Cilium, Calico, cert-manager, HPA, StatefulSets]
@@ -87,7 +82,7 @@ skills:
   - group: "Security & secrets"
     items: ["HashiCorp Vault (Raft, Kubernetes auth, Agent Injector)", Keycloak, Pinniped, OIDC/Dex, mTLS, TLS/PKI, RBAC]
   - group: "Data & messaging"
-    items: [PostgreSQL, "Redis (Sentinel, Cluster)", RabbitMQ, Kafka/Redpanda, MySQL, MongoDB]
+    items: ["PostgreSQL (Patroni, streaming replication)", "Redis (Sentinel, Cluster)", "RabbitMQ (quorum queues, shovel)", Kafka/Redpanda, MySQL, "MongoDB (replica set)"]
   - group: "Backup & DR"
     items: [Velero, Kopia, Raft snapshots, pg_dump/pg_restore]
   - group: "Practices"
@@ -100,4 +95,11 @@ education:
     field: "Air Navigation"
     year: 2020
 
-languages: ["English — C1", "Russian — native", "Armenian — fluent"]
+languages: ["English — B2", "Russian — native", "Armenian — fluent"]
+
+about:
+  - "I like finding out why something broke. I go through logs, audit trails and change history until I find the cause, and only then fix it."
+  - "I work carefully in production: a bulk change first runs without writing anything, with a log and a rollback ready, and afterwards I check the result. I'm comfortable with night maintenance windows and incidents."
+  - "I write guides and runbooks so anyone on the team can repeat the work. After the cloud outage I wrote the runbook for redeploying production."
+  - "I run a community of DevOps engineers: I make lessons on Linux, networking, Docker and Kubernetes, go through practice tasks with students and run mock interviews."
+  - "I trained as an air navigation engineer, which is where my habit of working from checklists comes from."

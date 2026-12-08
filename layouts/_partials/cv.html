@@ -9,7 +9,7 @@
       <span><a href="mailto:{{ $cv.email }}">{{ $cv.email }}</a></span>
       {{- with $cv.phone }}<span>{{ . }}</span>{{ end }}
       <span>Telegram <a href="https://t.me/{{ $cv.telegram }}">@{{ $cv.telegram }}</a></span>
-      <span><a href="https://github.com/{{ $cv.github }}">github.com/{{ $cv.github }}</a></span>
+      {{- with $cv.github }}<span><a href="https://github.com/{{ . }}">github.com/{{ . }}</a></span>{{ end }}
       {{- with $cv.website }}<span><a href="https://{{ . }}">{{ . }}</a></span>{{ end }}
     </p>
   </header>
@@ -51,4 +51,9 @@
 
   <h2>{{ i18n "cvLanguages" }}</h2>
   <p>{{ delimit $cv.languages " · " }}</p>
+
+  {{- with $cv.about }}
+  <h2>{{ i18n "cvAbout" }}</h2>
+  <p>{{ delimit . " " }}</p>
+  {{- end }}
 </div>

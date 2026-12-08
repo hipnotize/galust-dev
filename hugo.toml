@@ -24,7 +24,7 @@ defaultContentLanguageInSubdir = false
     title = "Галуст Аракелян"
     weight = 2
     [languages.ru.params]
-      description = "DevOps-инженер: Kubernetes-платформы, CI/CD, облака и своё железо."
+      description = "DevOps-инженер: Kubernetes-платформы, CI/CD, облака и bare metal."
       cvPdf = "/ru/cv/Galust_Arakelyan_DevOps_RU.pdf"
 
 [languages.en.menus]
